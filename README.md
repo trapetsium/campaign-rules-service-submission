@@ -85,3 +85,14 @@ app/
 tests/
   unit/
     test_rules.py
+
+
+Как запустить!
+
+py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m pytest tests/unit -q
+uvicorn app.main:app --host 127.0.0.1 --port 8010
+
+Swagger - http://127.0.0.1:8010/docs
