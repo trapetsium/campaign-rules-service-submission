@@ -2,6 +2,7 @@ from app.models.enums import CampaignStatus
 from app.rules.base import CampaignRule, RuleResult
 from app.schemas.campaign import CampaignRuleContext
 
+# Pause campaigns when daily spend exceeds the configured budget limit.
 
 class BudgetExceededRule(CampaignRule):
     rule_name = "budget_exceeded"

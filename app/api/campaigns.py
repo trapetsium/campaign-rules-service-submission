@@ -87,6 +87,8 @@ def get_campaign_schedule(
     )
     return list(db.scalars(stmt).all())
 
+
+# Replace the entire schedule for a campaign in a single request.
 @router.put("/{campaign_id}/schedule", response_model=list[CampaignScheduleItem])
 def set_campaign_schedule(
     campaign_id: UUID,
@@ -208,6 +210,7 @@ def evaluate_campaign(
         rule_details=rule_details,
     )
 
+# Return evaluation history ordered from newest to oldest.
 @router.get("/{campaign_id}/evaluation-history", response_model=list[CampaignEvaluationLogRead])
 def get_campaign_evaluation_history(
     campaign_id: UUID,
@@ -224,6 +227,7 @@ def get_campaign_evaluation_history(
     )
     return list(db.scalars(stmt).all())
 
+# Recalculate target_status for all campaigns and store evaluation logs for each one.
 @router.post("/evaluate-all", response_model=CampaignEvaluateAllResponse)
 def evaluate_all_campaigns(
     db: Session = Depends(get_db),
@@ -295,6 +299,7 @@ def evaluate_all_campaigns(
         results=results,
     )
 
+# Delete a campaign by id. Related behavior depends on the current database model setup.
 @router.delete("/{campaign_id}")
 def delete_campaign(
     campaign_id: UUID,

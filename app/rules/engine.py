@@ -1,3 +1,6 @@
+# Rule engine checks rules in priority order and returns the first matched result.
+
+
 from app.models.enums import CampaignStatus
 from app.rules.base import CampaignRule, RuleResult
 from app.schemas.campaign import CampaignRuleContext

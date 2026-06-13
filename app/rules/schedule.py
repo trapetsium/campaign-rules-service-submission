@@ -7,6 +7,8 @@ from app.rules.base import CampaignRule, RuleResult
 from app.schemas.campaign import CampaignRuleContext
 
 
+# Pause campaigns when the current time is outside the active schedule window.
+
 class ScheduleRule(CampaignRule):
     rule_name = "schedule"
 

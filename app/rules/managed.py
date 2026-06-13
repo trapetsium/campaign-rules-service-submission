@@ -1,7 +1,7 @@
 from app.rules.base import CampaignRule, RuleResult
 from app.schemas.campaign import CampaignRuleContext
 
-
+# Pause campaigns that are not managed by the system.
 class ManagedDisabledRule(CampaignRule):
     rule_name = "management_disabled"
 

@@ -11,6 +11,9 @@ from app.rules.schedule import ScheduleRule
 from app.schemas.campaign import CampaignRuleContext, CampaignScheduleSlot
 
 
+# Build a rule context from ORM models so rules stay isolated from database details.
+
+
 def build_rule_context(
     campaign: Campaign,
     schedule_items: list[CampaignSchedule] | None = None,

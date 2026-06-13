@@ -2,7 +2,7 @@ from app.models.enums import CampaignStatus
 from app.rules.base import CampaignRule, RuleResult
 from app.schemas.campaign import CampaignRuleContext
 
-
+# Pause campaigns when available stock days drop below the configured threshold.
 class LowStockRule(CampaignRule):
     rule_name = "low_stock"
 
